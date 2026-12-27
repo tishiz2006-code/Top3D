@@ -1,0 +1,20 @@
+* =====================================================================
+*  EPS-Parameters.txt : global tolerances of Top3D
+*  Format: <NAME> <value>   (one constant on a line)
+*  NAME = REPS | QEPS | TEPS | VEPS | LEPS | PHI_EPS | SEPS | TSEPS | ALEPS
+*         | VLAMDA | CEPS
+*  The text after '*' is a comment.  A constant that is not given takes its default value.
+*  QEPS can also be given for one process by the keyword qeps in [Etch], [Depo] and
+*  [Develop]; the value in the block is used for that process.
+* =====================================================================
+REPS     1.0e-3      * minimum offset of a point Q from a node (relative to the length of the cell edge)
+QEPS     0.05        * snap threshold (relative; QEPS > REPS; range [REPS, 0.1]); [Develop] uses 0.05 when no qeps is given
+TEPS     1.0e-9      * tolerance for two values of t to be the same point
+VEPS     1.0e-9      * volume below which a tetrahedron is treated as degenerate
+LEPS     1.0e-8      * tolerance for two points to be the same point (physical distance)
+PHI_EPS  0.3             * lower bound of cos(phi) (limits the rate at singular points)
+SEPS     0.1         * normalized penetration depth for inheriting the normal across a node
+TSEPS    0.3         * coefficient of the time step (dt <= TSEPS * e_min / rate)
+ALEPS    0.8         * coefficient of the upper bound of the rate of the field (ALEPS * Rmax / PHI_EPS)
+VLAMDA   0.2         * threshold for suppressing perforations and seeds in a thin vacant region (distance, nm)
+CEPS     1.0e-4      * threshold for merging Segs of zero length in the division into tetrahedra (t; TEPS <= CEPS < REPS)

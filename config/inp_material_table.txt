@@ -1,0 +1,87 @@
+*------------------------------------------------------------
+* TOP3D V5-ML  Material Table  (placeholder for GAA-era process)
+*   Format : <ID> <name> <property>
+*   property = vacant | resist | semiconductor | dielectric | conductor
+*   Lines starting with '*' are comments
+*   Blank lines are ignored
+*   ID = 0 is reserved for "vacant"
+*
+* Materials are grouped by role for readability;
+* the loader treats them as a flat list keyed by ID.
+* The <property> column classifies each material; it is used by
+* processes that treat material classes differently (e.g. Depo
+* treats a resist surface specially: deposited metal does not
+* grow on an undegenerate resist face).
+*------------------------------------------------------------
+
+* --- vacant (reserved) ---
+0   vacant          vacant
+
+* --- resist / lithography ---
+1   Photoresist     resist
+2   BARC            resist
+3   SOC             resist
+4   SOG             resist
+
+* --- channel / S-D semiconductor ---
+10  Si              semiconductor
+11  SiGe            semiconductor
+12  Ge              semiconductor
+13  SiP             semiconductor
+14  SiC             semiconductor
+
+* --- isolation / interlayer dielectric ---
+20  SiO2            dielectric
+21  SiN             dielectric
+22  SiCN            dielectric
+23  SiOC            dielectric
+24  SiCO            dielectric
+25  SiBCN           dielectric
+26  AlO             dielectric
+27  low_k           dielectric
+
+* --- gate stack: interfacial / high-k ---
+30  IL_SiO2         dielectric
+31  HfO2            dielectric
+32  HfSiO           dielectric
+33  HfLaO           dielectric
+34  ZrO2            dielectric
+35  La2O3           dielectric
+36  Al2O3           dielectric
+
+* --- work function metals ---
+40  TiN             conductor
+41  TaN             conductor
+42  TiAlC           conductor
+43  TiAl            conductor
+44  TiC             conductor
+45  TaAlC           conductor
+46  TiON            conductor
+47  TaON            conductor
+
+* --- gate fill / contact / liner ---
+50  W               conductor
+51  Co              conductor
+52  Ru              conductor
+53  Mo              conductor
+54  TiSi            conductor
+55  NiSi            conductor
+56  TiSiN           conductor
+
+* --- BEOL interconnect ---
+60  Cu              conductor
+61  Al              conductor
+62  Ru_BEOL         conductor
+63  Co_BEOL         conductor
+64  TaN_barrier     conductor
+65  Ta_liner        conductor
+
+* --- substrate / sacrificial / misc ---
+80  Si_sub          semiconductor
+81  SiGe_sac        semiconductor
+82  poly_Si         semiconductor
+83  amorphous_Si    semiconductor
+84  air_gap         vacant
+
+* --- liner (protective film; auto-targeted by [Etch]) ---
+90  SiN_liner       liner   0.2
