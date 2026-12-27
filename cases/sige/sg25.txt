@@ -1,0 +1,97 @@
+[Title]
+Si/SiGe stack, after ViennaPS examples/SiGeSelectiveEtching
+* Half of one pillar, x 0..100: x = 0 is the centre of the pillar and x = 100 the centre of the trench;
+* uniform in y.  z is the z of ViennaPS plus 110.  Twelve layers of SiGe and Si, 20 each (SiGe at the
+* bottom), and a SiO2 mask of 55 on top.  Width of the pillar 100 (half 50).
+* Only SiGe is etched, isotropically (rate 1, time 30).  The same model is used in ViennaPS
+* (IsotropicProcess, SiGe -1).
+* Mesh spacing 2.5.
+[Mesh]
+X
+  0.0
+  40 100.0
+Y
+  0.0
+  2 5
+Z
+  0.0
+  168 420.0
+[Substrate]
+  thickness 110.0
+  material  Si
+[Pattern]
+  thickness 20.0
+  material  SiGe
+  mask      mask_p.txt
+  tone      nega
+[Pattern]
+  thickness 20.0
+  material  Si
+  mask      mask_p.txt
+  tone      nega
+[Pattern]
+  thickness 20.0
+  material  SiGe
+  mask      mask_p.txt
+  tone      nega
+[Pattern]
+  thickness 20.0
+  material  Si
+  mask      mask_p.txt
+  tone      nega
+[Pattern]
+  thickness 20.0
+  material  SiGe
+  mask      mask_p.txt
+  tone      nega
+[Pattern]
+  thickness 20.0
+  material  Si
+  mask      mask_p.txt
+  tone      nega
+[Pattern]
+  thickness 20.0
+  material  SiGe
+  mask      mask_p.txt
+  tone      nega
+[Pattern]
+  thickness 20.0
+  material  Si
+  mask      mask_p.txt
+  tone      nega
+[Pattern]
+  thickness 20.0
+  material  SiGe
+  mask      mask_p.txt
+  tone      nega
+[Pattern]
+  thickness 20.0
+  material  Si
+  mask      mask_p.txt
+  tone      nega
+[Pattern]
+  thickness 20.0
+  material  SiGe
+  mask      mask_p.txt
+  tone      nega
+[Pattern]
+  thickness 20.0
+  material  Si
+  mask      mask_p.txt
+  tone      nega
+[Pattern]
+  thickness 55.0
+  material  SiO2
+  mask      mask_p.txt
+  tone      nega
+[output]
+  vtu
+  tetra
+[Etch]
+  materials SiGe
+  time      30.0
+  qeps      0.01
+  eta       0
+[output]
+  vtu
+  tetra

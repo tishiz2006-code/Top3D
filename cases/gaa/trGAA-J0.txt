@@ -1,0 +1,40 @@
+[Restart]
+file trGAA-G0
+* Restart from the last state of trGAA-G0.  The .exp file of that run must be in
+* the output directory of this run.  The step number may be omitted: the largest
+* N of trGAA-G0_step<N>.exp is taken.
+*=====================================================================
+*  GAA nanosheet transistor with three Si sheets -- input file J0
+*  (file 6 of 16; Table VII of the paper)
+*
+*  Source/drain recess
+*
+*  Process in this file:
+*    1. directional etching, time 61.0, with a rate for each layer
+*
+*  Rates ("layers LN%rate"):
+*    LN=2..8  (SiGe_sac, Si)   1.0   the fin outside the gate and the spacer
+*    LN=14    (SiN liner)      1.0   film on the side wall of the fin
+*    LN=15    (SiO2 filling)   1.0   the SiO2 in the fin cut is also etched
+*    LN=11    (SiN_liner)      1.0   only where it is exposed
+*    LN=16    (dummy gate ox.) 1.0   only where it is exposed
+*  Not etched: substrate (LN=1), poly_Si (LN=17), hard mask (LN=18), spacer (LN=20),
+*  STI (LN=12).
+*
+*  The depth to be etched is 57.5, from the top of the fin (77.5) to the top of
+*  the substrate (20.0).
+*=====================================================================
+[output]
+* State read from the previous file: the top z of each layer is written to the .lis file.
+* After each process the top z is written automatically, so 'measure' is needed only here.
+  measure
+[Etch]
+* Source/drain recess: directional etching with a rate for each layer.
+  layers 2%1.0 4%1.0 6%1.0 8%1.0 3%1.0 5%1.0 7%1.0 11%1.0 14%1.0 15%1.0 16%1.0
+  time   61.0
+  eta    1
+[output]
+* after the source/drain recess
+  vtu
+  tetra
+  export

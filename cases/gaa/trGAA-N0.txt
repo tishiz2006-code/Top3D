@@ -1,0 +1,41 @@
+[Restart]
+file trGAA-M0
+* Restart from the last state of trGAA-M0.  The .exp file of that run must be in
+* the output directory of this run.  The step number may be omitted: the largest
+* N of trGAA-M0_step<N>.exp is taken.
+*=====================================================================
+*  GAA nanosheet transistor with three Si sheets -- input file N0
+*  (file 10 of 16; Table VII of the paper)
+*
+*  Epitaxial growth of the source/drain (SiP)
+*
+*  Process in this file:
+*    1. [Epi] of SiP, rate 1.0, time 20.0 (LN=22), seed Si and Si_sub
+*
+*  Selective growth is given by the keyword "seed".  The program finds the
+*  interfaces between a seed material and vacant, and inserts there a Seg of zero
+*  length of the new layer; the layer grows from these Segs.  No Seg is inserted
+*  on the other materials (SiN, SiO2, SiCN), so nothing grows on them.
+*
+*  seed Si Si_sub: the layer grows from the ends of the sheets (LN=3,5,7, Si) and
+*  from the substrate (LN=1, Si_sub), and the parts merge into one source/drain.
+*
+*  [Epi] is isotropic.  Facets of the crystal are not represented.
+*=====================================================================
+[output]
+* State read from the previous file: the top z of each layer is written to the .lis file.
+* After each process the top z is written automatically, so 'measure' is needed only here.
+  measure
+[Epi]
+* LN=22 SiP: source/drain epitaxy (selective growth; seed = Si and Si_sub)
+  material  SiP
+  seed      Si Si_sub
+  rate      1.0
+  time      20.0
+  dt        0.1
+[output]
+* after the epitaxy (SiP grows from the ends of the sheets and from the substrate,
+* and not on the dielectrics SiN, SiO2 and SiCN)
+  vtu
+  tetra
+  export

@@ -1,0 +1,16 @@
+* Gate films by the MP method (Section III-C of the paper), file 1 of 3.
+* Only the first etching of T0 (cleaning of Si by 0.3), by the direct method.
+* Restart from the last state of trGAA-S0 of the GAA flow.
+[Title]
+gate2: T0 etching (direct method)
+[Restart]
+file trGAA-S0
+[Etch]
+  materials Si
+  time   0.3
+  eta    0
+  qeps   0.01
+[output]
+  vtu
+  tetra
+  export

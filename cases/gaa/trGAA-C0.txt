@@ -1,0 +1,80 @@
+[Restart]
+file trGAA-B0
+* Restart from the last state of trGAA-B0.  The .exp file of that run must be in
+* the output directory of this run.  The step number may be omitted: the largest
+* N of trGAA-B0_step<N>.exp is taken.
+*=====================================================================
+*  GAA nanosheet transistor with three Si sheets -- input file C0
+*  (file 3 of 16; Table VII of the paper)
+*
+*  Filling of the diffusion break, CMP and removal of the hard mask
+*
+*  Processes in this file:
+*    1. deposition of the SiN liner, 1.0 nm (LN=14)
+*    2. deposition of SiO2 in three steps, 15.0 + 1.0 + 0.5 nm (LN=15)
+*    3. CMP at ztop 87.0 (0.25 below the top of the SiN hard mask)
+*    4. removal of the SiN hard mask (LN=9)
+*
+*  The second and third depositions of SiO2 use the keyword "same": the film is
+*  added to the layer of the preceding deposition, and no new layer is made.
+*  They close the void that the first deposition leaves at the corners.
+*=====================================================================
+[output]
+* State read from the previous file: the top z of each layer is written to the .lis file.
+* After each process the top z is written automatically, so 'measure' is needed only here.
+  measure
+[Depo]
+* LN=14 SiN: liner of the diffusion break, 1.0 nm
+  material  SiN
+  rate      1.0
+  time      1.0
+  dt        0.1
+[output]
+  vtu
+  tetra
+  export
+
+[Depo]
+* LN=15 SiO2: filling of the diffusion break, first step, 15.0 nm (no ztop)
+  material  SiO2
+  rate      1.0
+  time      15.0
+  dt        0.1
+[output]
+  vtu
+  tetra
+  export
+[Depo]
+* SiO2, second step, 1.0 nm, added to LN=15: closes the void left at the corners.
+* "same": the film is added to the layer of the preceding SiO2 deposition
+* (no new LN is made).
+  same
+  time      1.0
+[output]
+  vtu
+  tetra
+  export
+[Depo]
+* SiO2, third step, 0.5 nm, added to LN=15.
+* "same": the film is added to the layer of the preceding SiO2 deposition
+* (no new LN is made).
+  same
+  time      0.5
+[output]
+  vtu
+  tetra
+  export
+[CMP]
+* Planarization at z = 87.0, below the top of SiN (87.25), so that SiN is exposed.
+  ztop 87.0
+[output]
+  vtu
+  tetra
+  export
+[Remove]
+* Removal of LN=9 (SiN hard mask).  The top of the fin is exposed.
+  layer 9
+[output]
+  vtu
+  tetra
+  export

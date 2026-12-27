@@ -1,0 +1,13 @@
+[Title]
+fin etch: remove blanket stack outside the fin (fin = X 15..35)
+* Half model: Y 30..76.  The plane y = 30 (centre of the gate) is a mirror boundary.
+[Polygon]
+  vertex   0.0   30.0
+  vertex  15.0   30.0
+  vertex  15.0   76.0
+  vertex   0.0   76.0
+[Polygon]
+  vertex  35.0   30.0
+  vertex  50.0   30.0
+  vertex  50.0   76.0
+  vertex  35.0   76.0

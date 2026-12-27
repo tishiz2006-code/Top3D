@@ -1,0 +1,7 @@
+[Title]
+trench walls (PS trench x -2..2 -> half domain, wall x 2..)
+[Polygon]
+  vertex   2.0  -10.0
+  vertex  10.0  -10.0
+  vertex  10.0   10.0
+  vertex   2.0   10.0

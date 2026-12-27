@@ -1,0 +1,33 @@
+[Title]
+Trench deposition, after ViennaPS examples/trenchDepositionGeometric
+* Half of the region, x 0..5; the centre of the trench, x = 0, is a mirror boundary; uniform in y.
+* Trench: width 4 (half 2), depth 8.  Top of Si z = 20 (z of ViennaPS plus 20), bottom of the trench z = 12.
+* Deposition 1.5.
+* Mesh spacing 0.50.
+[Mesh]
+X
+  0.0
+  4 2.0
+  6 5.0
+Y
+  0.0
+  1 0.5
+Z
+  0.0
+  50 25.0
+[Substrate]
+  thickness 12.0
+  material  Si
+[Pattern]
+  thickness 8.0
+  material  Si
+  mask      mask_tr.txt
+  tone      nega
+[Depo]
+  material  SiO2
+  rate      1.0
+  time      1.5
+  qeps      0.01
+[output]
+  vtu
+  tetra

@@ -1,0 +1,7 @@
+[Title]
+fin cut window Y 70..76
+[Polygon]
+  vertex   0.0   70.0
+  vertex  50.0   70.0
+  vertex  50.0   76.0
+  vertex   0.0   76.0

@@ -1,0 +1,111 @@
+[Restart]
+file trGAA-C0
+* Restart from the last state of trGAA-C0.  The .exp file of that run must be in
+* the output directory of this run.  The step number may be omitted: the largest
+* N of trGAA-C0_step<N>.exp is taken.
+*=====================================================================
+*  GAA nanosheet transistor with three Si sheets -- input file E0
+*  (file 4 of 16; Table VII of the paper)
+*
+*  Recess to the top of the fin and formation of the dummy gate
+*
+*  Processes in this file:
+*     1. CMP at ztop 77.53, just above the top of the fin
+*     2. deposition of SiO2, 1.0 nm (LN=16, dummy gate oxide)
+*     3. deposition of poly_Si, 40.0 nm (LN=17)
+*     4. CMP at ztop 88.0 (height of the dummy gate)
+*     5. deposition of SiN, 10.0 nm (LN=18, hard mask of the gate)
+*     6. resist coating, 15.0 nm (LN=19)
+*     7. exposure (maskGAA_gate_hmB_half.txt, negative tone) and development
+*     8. directional etching of SiN (patterning of the hard mask)
+*     9. removal of the resist
+*    10. directional etching of poly_Si (the dummy gate)
+*
+*  Note: "materials SiN" in [Etch] also names the SiN liner of C0 (LN=14), but that
+*  layer is under the dummy gate oxide and poly_Si and is not exposed.  The etching
+*  time of poly_Si is much longer than the thickness needs; the etching stops at
+*  SiO2, which is not a target.
+*=====================================================================
+[output]
+* State read from the previous file: the top z of each layer is written to the .lis file.
+* After each process the top z is written automatically, so 'measure' is needed only here.
+  measure
+[CMP]
+* Planarization just above the top of the fin (z = 77.506).
+  ztop 77.53
+[output]
+  vtu
+  tetra
+  export
+[Depo]
+* LN=16 SiO2: dummy gate oxide, 1.0 nm
+  material  SiO2
+  rate      1.0
+  time      1.0
+[output]
+  vtu
+  tetra
+[Depo]
+* LN=17 poly_Si: dummy gate, 40.0 nm (no ztop)
+  material  poly_Si
+  rate      1.0
+  time      40.0
+[output]
+  vtu
+  tetra
+[CMP]
+* Planarization at z = 88.0: the height of the dummy gate (about 10.5 above the fin).
+  ztop 88.0
+[output]
+  vtu
+  tetra
+  export
+[Depo]
+* LN=18 SiN: hard mask of the gate, 10.0 nm
+  material  SiN
+  rate      1.0
+  time      10.0
+[output]
+  vtu
+  tetra
+[Coat]
+* LN=19 Photoresist
+  thickness 15.0
+  resist    Photoresist
+[output]
+  vtu
+  tetra
+[Expose]
+* The window Y 30..38 is the gate.  Negative tone: the resist remains inside the window.
+  mask         maskGAA_gate_hmB_half.txt
+  tone         nega
+  rate         1.0
+[Develop]
+  time   20.0
+[output]
+  vtu
+  tetra
+[Etch]
+* Directional etching of SiN (hard mask of the gate); the resist is the mask.
+  materials SiN
+  time   13.0
+  eta    1
+[output]
+  vtu
+  tetra
+  export
+[Remove]
+  material Photoresist
+[output]
+  vtu
+  tetra
+  export
+[Etch]
+* Directional etching of poly_Si; SiN is the mask.  The dummy gate is formed.
+  materials poly_Si
+  time   71.0
+  eta    1
+[output]
+  vtu
+  tetra
+  export

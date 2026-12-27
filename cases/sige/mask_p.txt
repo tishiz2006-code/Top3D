@@ -1,0 +1,7 @@
+[Title]
+pillar (PS pillar x -50..50) half domain x 0..50
+[Polygon]
+  vertex  -10.0  -10.0
+  vertex   50.0  -10.0
+  vertex   50.0   20.0
+  vertex  -10.0   20.0

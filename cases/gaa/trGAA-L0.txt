@@ -1,0 +1,36 @@
+[Restart]
+file trGAA-K0
+* Restart from the last state of trGAA-K0.  The .exp file of that run must be in
+* the output directory of this run.  The step number may be omitted: the largest
+* N of trGAA-K0_step<N>.exp is taken.
+*=====================================================================
+*  GAA nanosheet transistor with three Si sheets -- input file L0
+*  (file 8 of 16; Table VII of the paper)
+*
+*  Conformal deposition of SiCN (inner spacer)
+*
+*  Process in this file:
+*    1. deposition of SiCN, time 6.0 (LN=21)
+*
+*  The inner spacer is made in three steps: lateral recess of SiGe (K0),
+*  conformal deposition of a dielectric (this file), and etch-back that leaves
+*  the dielectric only in the recesses (M0).
+*
+*  The height of a recess is 10 and it is filled from both faces, so that a
+*  thickness of 6.0 fills it.  No ztop is given: the film grows on every exposed
+*  face.
+*=====================================================================
+[output]
+* State read from the previous file: the top z of each layer is written to the .lis file.
+* After each process the top z is written automatically, so 'measure' is needed only here.
+  measure
+[Depo]
+* LN=21 SiCN: inner spacer, conformal, 6.0 nm
+  material  SiCN
+  rate      1.0
+  time      6.0
+[output]
+* after the deposition of SiCN (the recesses between the sheets are filled)
+  vtu
+  tetra
+  export

@@ -1,0 +1,48 @@
+[Restart]
+file trGAA-T0
+* Restart from the last state of trGAA-T0.  The .exp file of that run must be in
+* the output directory of this run.  The step number may be omitted: the largest
+* N of trGAA-T0_step<N>.exp is taken.
+*=====================================================================
+*  GAA nanosheet transistor with three Si sheets -- input file U0
+*  (file 16 of 16; Table VII of the paper)
+*
+*  Metal gate and CMP of the gate
+*
+*  Processes in this file:
+*    1. deposition of TiN, 1.5 nm (work-function metal), qeps 0.01
+*    2. deposition of W, time 13.5 (filling of the gate)
+*    3. CMP at ztop 88.0 (the top of the spacer and ILD0)
+*
+*  TiN does not close the space between the sheets; W fills the rest.  The time
+*  of W is set so that W reaches the middle between two fins (x = 50) between
+*  the sheets.
+*=====================================================================
+[output]
+* State read from the previous file: the top z of each layer is written to the .lis file.
+* After each process the top z is written automatically, so 'measure' is needed only here.
+  measure
+[Depo]
+* Process 1: work-function metal, TiN, 1.5 nm.
+  material  TiN
+  rate      1.0
+  time      1.5
+  qeps      0.01
+[output]
+  vtu
+  tetra
+[Depo]
+* Process 2: filling of the gate with W.
+  material  W
+  rate      1.0
+  time      13.5
+[output]
+  vtu
+  tetra
+[CMP]
+  ztop 88.0
+[output]
+* after the CMP of the gate: the final shape
+  vtu
+  tetra
+  export

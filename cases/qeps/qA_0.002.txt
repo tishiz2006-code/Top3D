@@ -1,0 +1,29 @@
+[Title]
+qeps A: square opening 5..15, eta1 Si 8, qeps 0.002
+* Quarter of the region (the planes x = 10 and y = 10 are mirror boundaries); mesh spacing 0.25.
+[Mesh]
+X
+  0.0
+  40 10.0
+Y
+  0.0
+  40 10.0
+Z
+  0.0
+  100 25.0
+[Substrate]
+  thickness 15.0
+  material  Si
+[Pattern]
+  thickness 2.0
+  material  SiO2
+  mask      sq.txt
+  tone      posi
+[Etch]
+  materials Si
+  time      8.0
+  eta       1
+  qeps      0.002
+[output]
+  vtu
+  tetra

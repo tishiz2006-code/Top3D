@@ -1,0 +1,294 @@
+[Title]
+GAA quarter model, A0: Si/SiGe stack, SiN hard mask, fin formation, STI
+*=====================================================================
+*  GAA nanosheet transistor with three Si sheets -- input file A0
+*  (file 1 of 16; Table VII of the paper)
+*
+*  Processes in this file:
+*    1. substrate and Si/SiGe stack (four SiGe layers and three Si sheets)
+*    2. SiN hard mask
+*    3. resist coating, exposure and development (fin pattern)
+*    4. directional etching of SiN, removal of the resist
+*    5. fin formation, SiN liner
+*    6. STI: deposition of SiO2, CMP, recess
+*    7. removal of the SiN liner above the STI
+*
+*  Computed region: one quarter of the device, X 25..50, Y 30..76 (nm).
+*  The plane x = 25 (centre of the fin) and the plane y = 30 (centre of
+*  the gate) are mirror boundaries.
+*
+*  Stack: SiGe 10 nm and Si 6 nm alternately, four SiGe layers and three
+*  Si sheets, 4 x 10 + 3 x 6 = 58 nm (z = 20 to 78).
+*
+*  Layer numbers (LN), assigned in the order of creation.  A number is
+*  not reused after [Remove].
+*    LN= 1  Si_sub        substrate
+*    LN= 2  SiGe_sac      sacrificial layer 1
+*    LN= 3  Si            sheet 1
+*    LN= 4  SiGe_sac      sacrificial layer 2
+*    LN= 5  Si            sheet 2
+*    LN= 6  SiGe_sac      sacrificial layer 3
+*    LN= 7  Si            sheet 3
+*    LN= 8  SiGe_sac      sacrificial layer 4
+*    LN= 9  SiN           hard mask of the fin and stop layer of the CMP
+*    LN=10  Photoresist   resist of the fin pattern (removed in this file)
+*    LN=11  SiN_liner     liner
+*    LN=12  SiO2          STI
+*
+*  Design heights (nm)
+*    top of the substrate   20.0
+*    stack                  20 - 78
+*    SiN                    78 - 88
+*    resist                 88 - 98
+*    STI deposition         up to ztop 96.0
+*    CMP                    ztop 87.25
+*    STI recess             from 88 down to about 19.5
+*
+*  The default qeps is 0.05 (EPS-Parameters.txt).  qeps 0.01 is given for
+*  the depositions of the stack (LN=2..8).
+*=====================================================================
+[Mesh]
+X
+    25.0
+  -0.2  20 35.0
+   0.2   18 50.0
+
+
+
+Y
+  30.0
+  35 60.0
+  19 76.0
+Z
+* Stack region: 10 units for each SiGe layer (10 nm) and 8 units for each Si sheet (6 nm).
+* The top of the region is z = 150.
+  0.0
+   10 12.0
+  -0.5  10 20.0
+   0.5 -10 30.0
+   0.5  -8 36.0
+   0.5 -10 46.0
+   0.5  -8 52.0
+   0.5 -10 62.0
+   0.5  -8 68.0
+   0.5 -10 78.0
+   0.5  10 88.0
+   4 96.0
+   6 126.0
+   4 150.0
+*=====================================================================
+*  1. Substrate and Si/SiGe stack
+*=====================================================================
+[Substrate]
+* LN=1, Si_sub
+  thickness 20.0
+  material  Si_sub
+[output]
+* after the substrate
+  vtu
+  tetra
+[Depo]
+* LN=2 SiGe_sac (z = 20 -> 30)
+  material  SiGe_sac
+  rate      1.0
+  time      10.0
+  qeps      0.01
+  dt        0.1
+[output]
+* after the deposition of LN=2
+  vtu
+  tetra
+[Depo]
+* LN=3 Si (z = 30 -> 36)
+  material  Si
+  rate      1.0
+  time      6.0
+  qeps      0.01
+  dt        0.1
+[output]
+* after the deposition of LN=3
+  vtu
+  tetra
+[Depo]
+* LN=4 SiGe_sac (z = 36 -> 46)
+  material  SiGe_sac
+  rate      1.0
+  time      10.0
+  qeps      0.01
+  dt        0.1
+[output]
+* after the deposition of LN=4
+  vtu
+  tetra
+[Depo]
+* LN=5 Si (z = 46 -> 52)
+  material  Si
+  rate      1.0
+  time      6.0
+  qeps      0.01
+  dt        0.1
+[output]
+* after the deposition of LN=5
+  vtu
+  tetra
+[Depo]
+* LN=6 SiGe_sac (z = 52 -> 62)
+  material  SiGe_sac
+  rate      1.0
+  time      10.0
+  qeps      0.01
+  dt        0.1
+[output]
+* after the deposition of LN=6
+  vtu
+  tetra
+[Depo]
+* LN=7 Si (z = 62 -> 68)
+  material  Si
+  rate      1.0
+  time      6.0
+  qeps      0.01
+  dt        0.1
+[output]
+* after the deposition of LN=7
+  vtu
+  tetra
+[Depo]
+* LN=8 SiGe_sac (z = 68 -> 78)
+  material  SiGe_sac
+  rate      1.0
+  time      10.0
+  qeps      0.01
+  dt        0.1
+[output]
+* after the deposition of LN=8 (the stack is complete; its top is at z = 78)
+  vtu
+  tetra
+*=====================================================================
+*  2. SiN hard mask
+*=====================================================================
+[Depo]
+* LN=9 SiN (top at z = 88)
+  material  SiN
+  rate      1.0
+  time      10.0
+  dt        0.1
+[output]
+* after the deposition of SiN
+  vtu
+  tetra
+*=====================================================================
+*  3. Resist coating, exposure and development
+*=====================================================================
+[Coat]
+* LN=10, Photoresist (top at z = 98)
+  thickness 10.0
+  resist    Photoresist
+[output]
+* after the resist coating
+  vtu
+  tetra
+[Expose]
+  mask         maskGAA_fin_half.txt
+  tone         posi
+  rate         1.0
+[Develop]
+  time   15.0
+[output]
+* after the development: the resist inside the mask polygons (X 0-15 and 35-50) dissolves and the resist at X 15-35 remains
+  vtu
+  tetra
+*=====================================================================
+*  4. Directional etching of SiN with the resist as the mask
+*=====================================================================
+[Etch]
+* Only SiN (LN=9) is etched; the resist (LN=10) is not etched and acts as the mask.
+  materials SiN
+  time   11.5
+  dt     0.1
+  qeps   0.05
+  eta    1
+[output]
+* after the patterning of SiN
+  vtu
+  tetra
+[Remove]
+* removal of LN=10 (Photoresist)
+  layer 10
+[output]
+* after the removal of the resist
+  vtu
+  tetra
+*=====================================================================
+*  5. Fin formation (SiN is the hard mask)
+*=====================================================================
+[Etch]
+* Fin formation: directional etching of LN=1..8
+  materials Si_sub SiGe_sac Si
+  time 73.0
+  dt 0.1
+  qeps 0.05
+  eta 1
+[output]
+* after the fin formation
+  vtu
+  tetra
+[Depo]
+* LN=11 SiN_liner, 1.0 nm: covers the side walls of the fin before the STI is filled.
+* The liner is etched only by an [Etch] that names it.
+  material  SiN_liner
+  rate      1.0
+  time      1.0
+[output]
+* after the deposition of the liner
+  vtu
+  tetra
+*=====================================================================
+*  6. STI: deposition, CMP and recess
+*=====================================================================
+[Depo]
+* LN=12 SiO2: fills the trench and stops at z = 96 (above the top of SiN at 88)
+  material  SiO2
+  rate      1.0
+  time      86.0
+  dt        0.1
+  ztop      96.0
+[output]
+* after the deposition of SiO2
+  vtu
+  tetra
+[CMP]
+* Planarization at the top of SiN; SiN is the stop layer.
+  ztop 87.25
+[output]
+* after the CMP
+  vtu
+  tetra
+[Etch]
+* STI recess (isotropic): only SiO2 is lowered, from the top of SiN to about z = 19.5.
+* SiN (LN=9), the fin (LN=1..8) and SiN_liner (LN=11) are not etched.
+  materials SiO2
+  time   73.0
+  dt     0.1
+  qeps   0.05
+  eta    0
+[output]
+* after the STI recess (before the liner is removed)
+  vtu
+  tetra
+*=====================================================================
+*  7. Removal of the SiN liner above the STI
+*=====================================================================
+[Etch]
+* Isotropic. Only SiN_liner is etched (the SiN hard mask is not).
+* time 1.2 for a thickness of 1.0. The liner buried in the STI remains.
+  materials SiN_liner
+  time   1.2
+  dt     0.1
+  eta    0
+[output]
+* after the removal of the liner; the state is saved for the next file (B0, fin cut).
+* The SiN hard mask (LN=9) is kept.
+  vtu
+  tetra
+  export

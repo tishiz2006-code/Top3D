@@ -1,0 +1,29 @@
+[Title]
+depo SiO2 3 on Si post, qeps 0.001
+* Quarter of the region (the planes x = 10 and y = 10 are mirror boundaries); mesh spacing 0.25.
+[Mesh]
+X
+  0.0
+  40 10.0
+Y
+  0.0
+  40 10.0
+Z
+  0.0
+  100 25.0
+[Substrate]
+  thickness 10.0
+  material  Si
+[Pattern]
+  thickness 5.0
+  material  Si
+  mask      sq.txt
+  tone      nega
+[Depo]
+  material  SiO2
+  rate      1.0
+  time      3.0
+  qeps      0.001
+[output]
+  vtu
+  tetra

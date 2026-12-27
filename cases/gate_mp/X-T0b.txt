@@ -1,0 +1,26 @@
+* Gate films by the MP method, file 2 of 3.
+* The two depositions of T0 (SiO2 0.5 and HfO2 2.0) by the MP method (MP-method).
+[Title]
+gate2: SiO2 0.5, HfO2 2.0 (MP-method)
+[Restart]
+file X-T0a
+[Depo]
+  material  SiO2
+  rate      1.0
+  time      0.5
+  qeps      0.01
+  MP-method
+[output]
+  vtu
+  tetra
+  export
+[Depo]
+  material  HfO2
+  rate      1.0
+  time      2.0
+  qeps      0.01
+  MP-method
+[output]
+  vtu
+  tetra
+  export

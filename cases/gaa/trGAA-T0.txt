@@ -1,0 +1,54 @@
+[Restart]
+file trGAA-S0
+* Restart from the last state of trGAA-S0.  The .exp file of that run must be in
+* the output directory of this run.  The step number may be omitted: the largest
+* N of trGAA-S0_step<N>.exp is taken.
+*=====================================================================
+*  GAA nanosheet transistor with three Si sheets -- input file T0
+*  (file 15 of 16; Table VII of the paper)
+*
+*  Gate dielectrics
+*
+*  Processes in this file:
+*    1. isotropic etching of Si, time 0.3 (cleaning before the gate)
+*    2. deposition of SiO2, 0.5 nm (interfacial layer; a new layer)
+*    3. deposition of HfO2, 2.0 nm (high-k); it surrounds each sheet
+*
+*  qeps 0.01 is given for the three processes, where the film thickness must
+*  be accurate.  The space between the sheets (9.9) is filled by 2.5 from each
+*  face; the rest (about 4.9) is left for the metal.
+*=====================================================================
+[output]
+* State read from the previous file: the top z of each layer is written to the .lis file.
+  measure
+[Etch]
+* Process 1: cleaning before the gate (isotropic etching of Si by 0.3).
+  materials Si
+  time   0.3
+  eta    0
+  qeps   0.01
+[output]
+  vtu
+  tetra
+  export
+[Depo]
+* Process 2: interfacial layer, SiO2, 0.5 nm.
+  material  SiO2
+  rate      1.0
+  time      0.5
+  qeps      0.01
+[output]
+  vtu
+  tetra
+  export
+[Depo]
+* Process 3: high-k, HfO2, 2.0 nm.
+  material  HfO2
+  rate      1.0
+  time      2.0
+  qeps      0.01
+[output]
+* after the gate dielectrics (SiO2 and HfO2 surround each sheet)
+  vtu
+  tetra
+  export

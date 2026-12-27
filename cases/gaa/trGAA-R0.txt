@@ -1,0 +1,42 @@
+[Restart]
+file trGAA-Q0
+* Restart from the last state of trGAA-Q0.  The .exp file of that run must be in
+* the output directory of this run.  The step number may be omitted: the largest
+* N of trGAA-Q0_step<N>.exp is taken.
+*=====================================================================
+*  GAA nanosheet transistor with three Si sheets -- input file R0
+*  (file 13 of 16; Table VII of the paper)
+*
+*  Exposure of the side faces of the fin in the gate trench
+*
+*  Processes in this file:
+*    1. isotropic etching of the SiO2 filling (LN=15), time 59.0: from the top of
+*       the fin (77.5) to a little below the bottom of the stack (20)
+*    2. isotropic etching of the SiN liner on the side of the fin (LN=14,
+*       thickness 1.0), time 2.0
+*
+*  Process 1 is isotropic (eta 0): with eta 1 the etching would stop in the
+*  shadow of the foot of the spacer.
+*=====================================================================
+[output]
+* State read from the previous file: the top z of each layer is written to the .lis file.
+  measure
+[Etch]
+* Process 1: isotropic etching of the SiO2 filling beside the fin (LN=15).
+  layers 15%1.0
+  time   59.0
+  eta    0
+[output]
+* after the recess (SiN on the side of the fin is exposed down to about z = 20)
+  vtu
+  tetra
+  export
+[Etch]
+* Process 2: isotropic removal of SiN on the side of the fin (LN=14).
+  layers 14%1.0
+  time   2.0
+  eta    0
+[output]
+* after the removal (the side faces of SiGe and Si are exposed; ready for the release)
+  vtu
+  tetra  export

@@ -1,0 +1,46 @@
+[Restart]
+file trGAA-L0
+* Restart from the last state of trGAA-L0.  The .exp file of that run must be in
+* the output directory of this run.  The step number may be omitted: the largest
+* N of trGAA-L0_step<N>.exp is taken.
+*=====================================================================
+*  GAA nanosheet transistor with three Si sheets -- input file M0
+*  (file 9 of 16; Table VII of the paper)
+*
+*  Etch-back of the inner spacer
+*
+*  Processes in this file:
+*    1. directional etching of SiCN, time 80.0: removes all SiCN seen from above.
+*       SiCN remains only in the recesses, in the shadow of the sheets and the
+*       spacer, and becomes the inner spacer.
+*    2. isotropic etching of SiCN, time 0.5
+*
+*  Process 2: in K0 the ends of the Si sheets recede by 0.3 (selectivity 20).
+*  The SiCN that entered there is not removed by the directional etch-back and
+*  covers the ends of the sheets, which are the seeds of the epitaxy.  Process 2
+*  removes it and exposes the ends of the sheets.
+*=====================================================================
+[output]
+* State read from the previous file: the top z of each layer is written to the .lis file.
+* After each process the top z is written automatically, so 'measure' is needed only here.
+  measure
+[Etch]
+* Directional etch-back of LN=21 (SiCN).
+  materials SiCN
+  time   80.0
+  eta    1
+[output]
+* after the etch-back (SiCN remains in the recesses)
+  vtu
+  tetra
+  export
+[Etch]
+* Isotropic etching of SiCN by 0.5: exposes the ends of the Si sheets (see the header).
+  materials SiCN
+  time   0.5
+  eta    0
+[output]
+* after the isotropic etching of SiCN (the ends of the Si sheets are exposed)
+  vtu
+  tetra
+  export

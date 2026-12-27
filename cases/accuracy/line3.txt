@@ -1,0 +1,7 @@
+[Title]
+line opening x > 3, uniform in y
+[Polygon]
+  vertex   3.0  -10.0
+  vertex   9.0  -10.0
+  vertex   9.0   10.0
+  vertex   3.0   10.0

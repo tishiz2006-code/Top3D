@@ -1,0 +1,37 @@
+[Title]
+hole: 0.3 x 0.3 square hole at x=1, y=1 (node column inside), depth 1.4, then isotropic deposition 0.7
+[Mesh]
+X
+  0.0
+  20 2.0
+Y
+  0.0
+  20 2.0
+Z
+  0.0
+  30 3.0
+[Substrate]
+  thickness 1.5
+  material  Si
+[Pattern]
+  thickness 0.5
+  material  SiN
+  mask      mask_hole.txt
+  tone      posi
+[Etch]
+  layers 1%1.0
+  time   1.4
+  eta    1
+  qeps   0.001
+[Remove]
+  material SiN
+[output]
+  vtu
+  tetra
+[Depo]
+  material  SiO2
+  rate      1.0
+  time      0.7
+[output]
+  vtu
+  tetra

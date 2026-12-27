@@ -1,0 +1,32 @@
+* Gate films by the MP method, file 3 of 3, second version.
+* U0: TiN 1.5 and W 13.5, both with qeps 0.01, by the MP method, then CMP.
+[Title]
+gate2: TiN 1.5, W 13.5 qeps 0.01 (MP-method), CMP
+[Restart]
+file X-T0b
+[Depo]
+  material  TiN
+  rate      1.0
+  time      1.5
+  qeps      0.01
+  MP-method
+[output]
+  vtu
+  tetra
+  export
+[Depo]
+  material  W
+  rate      1.0
+  time      13.5
+  qeps      0.01
+  MP-method
+[output]
+  vtu
+  tetra
+  export
+[CMP]
+  ztop 88.0
+[output]
+  vtu
+  tetra
+  export

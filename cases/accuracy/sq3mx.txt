@@ -1,0 +1,7 @@
+[Title]
+square opening, mirrored (mx)
+[Polygon]
+  vertex   -3.0    3.0
+  vertex    3.0    3.0
+  vertex    3.0    9.0
+  vertex   -3.0    9.0

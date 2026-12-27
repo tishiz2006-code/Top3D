@@ -1,0 +1,30 @@
+[Title]
+T1mxy: isotropic etching of Si 2.40 below a square opening, opening in another quadrant, h = 0.25
+* The planes x = 0, 6 and y = 0, 6 are mirror boundaries.  In the region the opening is x < 3 and y < 3;
+* its corner is (3, 3) (only the side of the opening differs from T1).  The surface of Si is z = 4;
+* the mask is z = 4 to 5.
+[Mesh]
+X
+  0.0
+  24 6.0
+Y
+  0.0
+  24 6.0
+Z
+  0.0
+  24 6.0
+[Substrate]
+  thickness 4.0
+  material  Si
+[Pattern]
+  thickness 1.0
+  material  SiO2
+  mask      sq3mxy.txt
+  tone      posi
+[Etch]
+  materials Si
+  time      2.4
+  eta       0
+[output]
+  vtu
+  tetra

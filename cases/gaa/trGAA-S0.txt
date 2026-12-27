@@ -1,0 +1,46 @@
+[Restart]
+file trGAA-R0
+* Restart from the last state of trGAA-R0.  The .exp file of that run must be in
+* the output directory of this run.  The step number may be omitted: the largest
+* N of trGAA-R0_step<N>.exp is taken.
+*=====================================================================
+*  GAA nanosheet transistor with three Si sheets -- input file S0
+*  (file 14 of 16; Table VII of the paper)
+*
+*  Channel release (removal of SiGe)
+*
+*  Processes in this file:
+*    1. isotropic etching, time 13.0, with SiGe : Si selectivity 20: removes all
+*       SiGe_sac (LN=2,4,6,8) and leaves the Si sheets (LN=3,5,7) as bridges
+*    2. isotropic etching of the exposed parts of LN=11, 14 and 15, time 2.0
+*
+*  Rates of process 1 ("layers LN%rate"):
+*    SiGe_sac (LN=2,4,6,8)            1.0
+*    Si (LN=3,5,7) and Si_sub (LN=1)  0.05
+*  The space between the sheets is where the gate stack will surround them.
+*  On the source/drain side the ends of SiGe are closed by the inner spacer
+*  (SiCN, LN=21).
+*=====================================================================
+[output]
+* State read from the previous file: the top z of each layer is written to the .lis file.
+  measure
+[Etch]
+* Process 1: removal of all SiGe_sac (LN=2,4,6,8); Si is etched at the rate 0.05.
+  layers 2%1.0 4%1.0 6%1.0 8%1.0 1%0.05 3%0.05 5%0.05 7%0.05
+  time   13.0
+  eta    0
+[output]
+* after the release (no SiGe remains; the Si sheets are free)
+  vtu
+  tetra
+  export
+
+[Etch]
+* Process 2: isotropic etching of the exposed parts of SiN_liner (LN=11), SiN (LN=14) and SiO2 (LN=15).
+  layers 11%1.0 14%1.0 15%1.0
+  time   2.0
+  eta    0
+[output]
+  vtu
+  tetra
+  export

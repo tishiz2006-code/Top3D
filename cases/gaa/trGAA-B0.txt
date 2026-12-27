@@ -1,0 +1,67 @@
+[Restart]
+file trGAA-A0
+* Restart from the last state of trGAA-A0.  The .exp file of that run must be in
+* the output directory of this run.  The step number may be omitted: the largest
+* N of trGAA-A0_step<N>.exp is taken.
+*=====================================================================
+*  GAA nanosheet transistor with three Si sheets -- input file B0
+*  (file 2 of 16; Table VII of the paper)
+*
+*  Fin cut (diffusion break)
+*
+*  Processes in this file:
+*    1. resist coating (LN=13), exposure (positive tone) and development
+*    2. directional etching of the SiN hard mask and the fin in the window
+*    3. removal of the resist
+*
+*  The window is X 0..50, Y 70..76 (maskGAA_fincut.txt).  The resist inside the
+*  window dissolves; the resist outside the window is the mask.
+*
+*  State at the start: the SiN hard mask (LN=9) is on the fin; the STI (LN=12) is
+*  recessed; the SiN liner (LN=11) remains only where it is buried in the STI.
+*=====================================================================
+[output]
+* State read from the previous file: the top z of each layer is written to the .lis file.
+* After each process the top z is written automatically, so 'measure' is needed only here.
+  measure
+[Coat]
+* LN=13 Photoresist: resist of the fin cut
+  thickness 8.0
+  resist    Photoresist
+[output]
+* after the resist coating
+  vtu
+  tetra
+  export
+[Expose]
+* Window X 0..50, Y 70..76.  Positive tone: the resist inside the window dissolves.
+  mask         maskGAA_fincut.txt
+  tone         posi
+  rate         1.0
+[Develop]
+  time   81.0
+[output]
+* after the development (open at Y 70..76; the resist remains at Y 30..70)
+  vtu
+  tetra
+  export
+[Etch]
+* Fin cut: directional etching of SiN (LN=9) and the fin (LN=1..8) in the window.
+* The STI (LN=12) and the SiN liner (LN=11) are not listed in "layers" and are not etched.
+* The resist (LN=13) is not listed either and acts as the mask.
+  layers 1 2 4 6 8 3 5 7 9
+  time   72.0
+  eta    1
+[output]
+* after the fin cut
+  vtu
+  tetra
+  export
+[Remove]
+* removal of the resist
+  material Photoresist
+[output]
+* end of B0; the state is saved for the next file (C0)
+  vtu
+  tetra
+  export

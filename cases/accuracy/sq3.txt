@@ -1,0 +1,7 @@
+[Title]
+square 3..9 (in the domain 0..6 with mirror boundaries: opening x > 3 and y > 3)
+[Polygon]
+  vertex   3.0   3.0
+  vertex   9.0   3.0
+  vertex   9.0   9.0
+  vertex   3.0   9.0

@@ -1,0 +1,46 @@
+[Restart]
+file trGAA-J0
+* Restart from the last state of trGAA-J0.  The .exp file of that run must be in
+* the output directory of this run.  The step number may be omitted: the largest
+* N of trGAA-J0_step<N>.exp is taken.
+*=====================================================================
+*  GAA nanosheet transistor with three Si sheets -- input file K0
+*  (file 7 of 16; Table VII of the paper)
+*
+*  Lateral recess of SiGe (preparation of the inner spacer)
+*
+*  Processes in this file:
+*    1. isotropic etching of LN=15 and LN=16, time 1.0: removes what is left of
+*       the SiO2 filling and the dummy gate oxide on the wall
+*    2. isotropic etching, time 6.0, with SiGe : Si selectivity 20
+*
+*  Rates of process 2 ("layers LN%rate"):
+*    SiGe_sac (LN=2,4,6,8)            1.0
+*    Si (LN=3,5,7) and Si_sub (LN=1)  0.05
+*  SiGe recedes laterally from the face exposed on the source/drain side, and
+*  a recess for the inner spacer is made between the sheets.
+*=====================================================================
+[output]
+* State read from the previous file: the top z of each layer is written to the .lis file.
+* After each process the top z is written automatically, so 'measure' is needed only here.
+  measure
+[Etch]
+* Isotropic etching of what is left on the wall of the SiO2 filling (LN=15) and the dummy gate oxide (LN=16).
+  layers 15%1.0 16%1.0
+  time   1.0
+  eta    0
+[output]
+  vtu
+  tetra
+  export
+
+[Etch]
+* Lateral recess of SiGe_sac (LN=2,4,6,8) by isotropic etching; Si is etched at the rate 0.05.
+  layers 2%1.0 4%1.0 6%1.0 8%1.0 1%0.05 3%0.05 5%0.05 7%0.05
+  time   6.0
+  eta    0
+[output]
+* after the recess of SiGe (recesses between the sheets)
+  vtu
+  tetra
+  export

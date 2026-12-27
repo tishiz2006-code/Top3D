@@ -1,0 +1,43 @@
+[Restart]
+file trGAA-P0
+* Restart from the last state of trGAA-P0.  The .exp file of that run must be in
+* the output directory of this run.  The step number may be omitted: the largest
+* N of trGAA-P0_step<N>.exp is taken.
+*=====================================================================
+*  GAA nanosheet transistor with three Si sheets -- input file Q0
+*  (file 12 of 16; Table VII of the paper)
+*
+*  Removal of the dummy gate
+*
+*  Processes in this file:
+*    1. isotropic etching of poly_Si, time 38.0.  The spacer (SiN) and the dummy
+*       gate oxide (SiO2) are not targets, and the etching stops at them.  The
+*       time is much longer than the thickness of poly_Si (9.5) needs.
+*    2. isotropic etching of the dummy gate oxide, time 1.5.  SiO2 is also the
+*       material of ILD0, the filling and the STI, so the layer is named by its
+*       number ("layers 16%1.0") and not by "materials".
+*=====================================================================
+[output]
+* State read from the previous file: the top z of each layer is written to the .lis file.
+* After each process the top z is written automatically, so 'measure' is needed only here.
+  measure
+[Etch]
+* Process 1: removal of the dummy poly_Si (LN=17), isotropic.
+  materials poly_Si
+  time   38.0
+  eta    0
+[output]
+* after the removal of poly_Si (the dummy gate oxide is exposed at the bottom)
+  vtu
+  tetra
+  export
+[Etch]
+* Process 2: removal of the dummy gate oxide (LN=16, 1 nm).  Only this layer is etched.
+  layers 16%1.0
+  time   1.5
+  eta    0
+[output]
+* after the removal of the dummy gate oxide
+  vtu
+  tetra
+  export

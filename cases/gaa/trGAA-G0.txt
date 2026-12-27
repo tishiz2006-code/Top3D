@@ -1,0 +1,57 @@
+[Restart]
+file trGAA-E0
+* Restart from the last state of trGAA-E0.  The .exp file of that run must be in
+* the output directory of this run.  The step number may be omitted: the largest
+* N of trGAA-E0_step<N>.exp is taken.
+*=====================================================================
+*  GAA nanosheet transistor with three Si sheets -- input file G0
+*  (file 5 of 16; Table VII of the paper)
+*
+*  Removal of the dummy gate oxide and formation of the gate spacer
+*
+*  Processes in this file:
+*    1. isotropic etching of SiO2, time 1.2 (the exposed dummy gate oxide)
+*    2. deposition of SiN, 10.0 nm (LN=20, gate spacer)
+*    3. directional etching of SiN, time 12.0 (etch-back)
+*
+*  Note: "materials" in [Etch] names every layer of that material.
+*    SiO2: STI (LN=12), filling (LN=15), dummy gate oxide (LN=16)
+*    SiN : liner (LN=14), hard mask of the gate (LN=18), spacer (LN=20)
+*  In process 1, where the dummy gate oxide is gone, the SiO2 filling below it
+*  (LN=15) is also etched a little.  In process 3, after the spacer is etched
+*  through, the top of the exposed SiN liner (LN=14) is also etched.
+*  SiN_liner (LN=11) is a different material name and is not a target.
+*=====================================================================
+[output]
+* State read from the previous file: the top z of each layer is written to the .lis file.
+* After each process the top z is written automatically, so 'measure' is needed only here.
+  measure
+[Etch]
+* Isotropic etching of the exposed dummy gate oxide (SiO2).  It remains under the gate.
+  materials SiO2
+  time   1.2
+  eta    0
+[output]
+* after the removal of the oxide
+  vtu
+  tetra
+  export
+[Depo]
+* LN=20 SiN: gate spacer, conformal, 10.0 nm
+  material  SiN
+  rate      1.0
+  time      10.0
+[output]
+* after the deposition of the spacer
+  vtu
+  tetra
+[Etch]
+* Directional etch-back of the spacer and the hard mask of the gate.
+  materials SiN
+  time   12.0
+  eta    1
+[output]
+* after the etch-back (the spacer remains on the side wall of the gate)
+  vtu
+  tetra
+  export

@@ -1,0 +1,10 @@
+[Title]
+dummy gate hard mask: window over the gate (gate = Y 30..38)
+* Half model.  The plane y = 30 (centre of the gate) is a mirror boundary.
+* Negative tone: the resist remains at Y 30..38 and is the mask of the
+* directional etching of SiN.
+[Polygon]
+  vertex   0.0   30.0
+  vertex  50.0   30.0
+  vertex  50.0   38.0
+  vertex   0.0   38.0
